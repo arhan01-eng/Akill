@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthNews Indonesia</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f9f9;
+      color:#333;
+      line-height:1.6;
+    }
+
+    header{
+      background:#0f766e;
+      color:white;
+      padding:15px 50px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    header h1{
+      font-size:28px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:20px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#d1fae5;
+    }
+
+    .hero{
+      height:90vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1200&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero-content h2{
+      font-size:50px;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      font-size:20px;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      padding:12px 25px;
+      border:none;
+      border-radius:8px;
+      text-decoration:none;
+      margin:10px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn-primary{
+      background:#14b8a6;
+      color:white;
+    }
+
+    .btn-primary:hover{
+      background:#0f766e;
+    }
+
+    .btn-secondary{
+      background:white;
+      color:#0f766e;
+    }
+
+    .btn-secondary:hover{
+      background:#d1fae5;
+    }
+
+    .container{
+      width:90%;
+      margin:auto;
+      padding:50px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:36px;
+      color:#0f766e;
+    }
+
+    .news-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .news-card{
+      background:white;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .news-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .news-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .news-content{
+      padding:20px;
+    }
+
+    .news-content h3{
+      color:#0f766e;
+      margin-bottom:10px;
+    }
+
+    .news-content small{
+      color:gray;
+    }
+
+    .news-content p{
+      margin:15px 0;
+    }
+
+    .read-more{
+      display:inline-block;
+      background:#14b8a6;
+      color:white;
+      padding:10px 18px;
+      border-radius:6px;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    .read-more:hover{
+      background:#0f766e;
+    }
+
+    .about{
+      background:white;
+      padding:60px 20px;
+      margin-top:50px;
+      border-radius:15px;
+      text-align:center;
+    }
+
+    .about p{
+      max-width:800px;
+      margin:auto;
+      margin-top:20px;
+      font-size:18px;
+    }
+
+    footer{
+      background:#0f766e;
+      color:white;
+      text-align:center;
+      padding:25px;
+      margin-top:50px;
+    }
+
+    @media(max-width:768px){
+
+      header{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-content h2{
+        font-size:35px;
+      }
+
+      .hero-content p{
+        font-size:18px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>HealthNews Indonesia</h1>
+
+    <nav>
+      <ul>
+        <li><a href="#">Beranda</a></li>
+        <li><a href="#">Berita</a></li>
+        <li><a href="#">Tips Kesehatan</a></li>
+        <li><a href="#">Gaya Hidup</a></li>
+        <li><a href="#">Kesehatan Anak</a></li>
+        <li><a href="#">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Portal Berita Kesehatan Terpercaya</h2>
+      <p>
+        Menyajikan informasi kesehatan terbaru, tips hidup sehat,
+        dan edukasi medis untuk masyarakat Indonesia.
+      </p>
+
+      <a href="#" class="btn btn-primary">Baca Berita</a>
+      <a href="#" class="btn btn-secondary">Pelajari Kesehatan</a>
+    </div>
+  </section>
+
+  <!-- BERITA -->
+  <section class="container">
+
+    <h2 class="section-title">Berita Kesehatan Terbaru</h2>
+
+    <div class="news-grid">
+
+      <!-- CARD 1 -->
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1000&auto=format&fit=crop" alt="">
+
+        <div class="news-content">
+          <small>29 Juni 2026</small>
+          <h3>Pentingnya Menjaga Imunitas Tubuh</h3>
+
+          <p>
+            Menjaga daya tahan tubuh sangat penting untuk mencegah
+            berbagai penyakit dan meningkatkan kualitas hidup.
+          </p>
+
+          <a href="#" class="read-more">Baca Selengkapnya</a>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1000&auto=format&fit=crop" alt="">
+
+        <div class="news-content">
+          <small>29 Juni 2026</small>
+          <h3>Makanan Sehat untuk Anak</h3>
+
+          <p>
+            Nutrisi yang baik membantu perkembangan fisik dan
+            kecerdasan anak sejak usia dini.
+          </p>
+
+          <a href="#" class="read-more">Baca Selengkapnya</a>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1000&auto=format&fit=crop" alt="">
+
+        <div class="news-content">
+          <small>29 Juni 2026</small>
+          <h3>Tips Hidup Sehat Setiap Hari</h3>
+
+          <p>
+            Mulai kebiasaan sehat dengan olahraga rutin,
+            tidur cukup, dan konsumsi makanan bergizi.
+          </p>
+
+          <a href="#" class="read-more">Baca Selengkapnya</a>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section class="container">
+    <div class="about">
+
+      <h2 class="section-title">Tentang Kami</h2>
+
+      <p>
+        HealthNews Indonesia merupakan website berita kesehatan yang
+        menyediakan informasi terpercaya mengenai dunia kesehatan,
+        gaya hidup sehat, edukasi medis, dan perkembangan teknologi kesehatan.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      © 2026 HealthNews Indonesia | Semua Hak Dilindungi
+    </p>
+  </footer>
+
+</body>
+</html>
